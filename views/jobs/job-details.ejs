@@ -1,0 +1,214 @@
+<div class="job-view-wrapper">
+
+  <!-- Title -->
+  <h1 class="job-main-title">
+    <span class="highlight"><%= job.jobdesignation %></span> opportunity in 
+    <%= job.Joblocation %> at 
+    <span class="highlight-company"><%= job.companyname %></span>
+  </h1>
+
+  <!-- Company Logo -->
+  <div style="margin: 20px 0;">
+    <img
+      src="<%= job.logo ? job.logo : ('/images/' + job.companyname + '.png') %>" 
+      alt="Company Logo" 
+      style="
+        width: 90px;
+        height: 90px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+      "
+    />
+  </div>
+
+  <!-- Edit/Delete Buttons -->
+  <% if(currentUser && job.recruiterId === currentUser.id) { %>
+    <div class="action-buttons">
+      <a href="/jobs/<%= job.id %>/edit" class="edit-btn">
+        <i class="fa-regular fa-pen-to-square"></i>
+      </a>
+
+      <form action="/jobs/<%= job.id %>/delete" method="POST"
+            onsubmit="return confirm('Delete job?');" style="display:inline">
+        <button class="delete-btn">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+      </form>
+    </div>
+  <% } %>
+
+  <!-- Company name -->
+  <div class="company-section">
+    <strong><%= job.companyname %></strong>
+    <div class="sub-role">Tech <%= job.jobdesignation %></div>
+    
+    <div class="job-info-list">
+      <div><i class="fa-solid fa-location-dot"></i> <%= job.Joblocation %></div>
+      <div><i class="fa-solid fa-indian-rupee-sign"></i> <%= job.salary %></div>
+      <div><i class="fa-regular fa-hourglass-half"></i> Apply By <%= job.applyby || "N/A" %></div>
+      <div><i class="fa-solid fa-chart-simple"></i> Number of openings <%= job.numberofopenings %></div>
+
+      <% if(currentUser && job.recruiterId === currentUser.id) { %>
+      <div>
+        <a href="/jobs/<%= job.id %>/applicants" class="applicant-count">
+          <i class="fa-solid fa-users"></i> Applicants: <%= job.applicants?.length || 0 %>
+        </a>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-row">
+      <% job.skillsrequired.forEach(skill => { %>
+        <span class="skill-badge"><%= skill %></span>
+      <% }) %>
+    </div>
+
+    <button class="apply-btn" data-bs-toggle="modal" data-bs-target="#applyModal">
+  Apply Now
+</button>
+
+    <div class="posted-date">
+      Posted: <%= job.jobposted ? job.jobposted.toLocaleString() : "N/A" %>
+    </div>
+  </div>
+</div>
+<!-- APPLY MODAL -->
+<div class="modal fade" id="applyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content apply-modal-content">
+
+      <!-- Close Button -->
+      <button type="button" class="btn-close close-top" data-bs-dismiss="modal"></button>
+
+      <!-- Modal Body -->
+      <div class="apply-box">
+
+        <h2 class="apply-title">apply in less than 1 minute</h2>
+
+        <form action="/jobs/<%= job.id %>/apply" method="POST" enctype="multipart/form-data">
+
+          <!-- Name -->
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" required placeholder="enter your name" class="apply-input">
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="enter your email" class="apply-input">
+          </div>
+
+          <!-- Contact -->
+          <div class="form-group">
+            <label>Contact</label>
+            <input type="tel" name="contact" required placeholder="+91 ____ __ ____" class="apply-input">
+          </div>
+
+          <!-- Resume -->
+          <div class="form-group">
+            <label>Resume</label>
+            <input type="file" name="resume" class="apply-input" required>
+          </div>
+
+          <button type="submit" class="submit-btn-green">Submit</button>
+
+        </form>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="modal-footer">
+        <button type="button" class="close-btn" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="save-btn">Save changes</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<style>
+.job-view-wrapper {
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.job-main-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.highlight { color: #e63946; font-weight: 700; }
+.highlight-company { color: #00a8e8; font-weight: 700; }
+
+.action-buttons {
+  margin: 12px 0 20px 0;
+}
+
+.edit-btn, .delete-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.edit-btn:hover { background: #f1f5ff; }
+.delete-btn:hover { background: #ffecec; }
+
+.company-section {
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.sub-role { color: green; margin-top: 4px; }
+
+.job-info-list div {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.job-info-list i { margin-right: 6px; }
+
+.skills-row {
+  margin-top: 20px;
+}
+
+.skill-badge {
+  background: #e8f4ff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-right: 6px;
+  font-size: 14px;
+  color: #0077cc;
+  display: inline-block;
+}
+
+.apply-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #0066ff;
+  padding: 10px 22px;
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.apply-btn:hover {
+  background: #004bcc;
+}
+
+.posted-date {
+  margin-top: 18px;
+  color: green;
+  font-size: 15px;
+}
+</style>

@@ -1,0 +1,190 @@
+<div class="modern-form-wrapper">
+  <div class="form-glass-card">
+
+    <h2 class="form-title">Update Job</h2>
+
+    <!-- IMPORTANT: POST + correct action -->
+    <form action="/jobs/<%= job.id %>" method="POST">
+
+      <!-- Job Category -->
+      <div class="input-group">
+        <label class="input-label">Job Category</label>
+        <select name="job_category" required class="input-select">
+          <option disabled>Select job category</option>
+          <option value="Tech" <%= job.Jobcategory==="Tech"?"selected":"" %>>Tech</option>
+          <option value="Non-Tech" <%= job.Jobcategory==="Non-Tech"?"selected":"" %>>Non Tech</option>
+        </select>
+      </div>
+
+      <!-- Job Designation -->
+      <div class="input-group">
+        <label class="input-label">Job Designation</label>
+        <select name="job_designation" required class="input-select">
+          <option disabled>Select job designation</option>
+
+          <option value="HR" <%= job.jobdesignation==="HR"?"selected":"" %>>HR</option>
+          <option value="SDE" <%= job.jobdesignation==="SDE"?"selected":"" %>>SDE</option>
+          <option value="DevOps" <%= job.jobdesignation==="DevOps"?"selected":"" %>>DevOps</option>
+          <option value="MERN Developer" <%= job.jobdesignation==="MERN Developer"?"selected":"" %>>MERN Developer</option>
+          <option value="MEAN Developer" <%= job.jobdesignation==="MEAN Developer"?"selected":"" %>>MEAN Developer</option>
+          <option value="JAVA Developer" <%= job.jobdesignation==="JAVA Developer"?"selected":"" %>>JAVA Developer</option>
+          <option value="Front-End Developer" <%= job.jobdesignation==="Front-End Developer"?"selected":"" %>>Front-End Developer</option>
+          <option value="Back-End Developer" <%= job.jobdesignation==="Back-End Developer"?"selected":"" %>>Back-End Developer</option>
+          <option value="Full-Stack Developer" <%= job.jobdesignation==="Full-Stack Developer"?"selected":"" %>>Full-Stack Developer</option>
+        </select>
+      </div>
+
+      <!-- Job Location -->
+      <div class="input-group">
+        <label class="input-label">Job Location</label>
+        <input type="text" name="job_location" class="input-field"
+          value="<%= job.Joblocation %>" required>
+      </div>
+
+      <!-- Company Name -->
+      <div class="input-group">
+        <label class="input-label">Company Name</label>
+        <input type="text" name="company_name" class="input-field"
+          value="<%= job.companyname %>" required>
+      </div>
+
+      <!-- Founded -->
+      <div class="input-group">
+        <label class="input-label">Year Founded</label>
+        <input type="number" name="company_founded" class="input-field"
+          value="<%= job.companyfounded %>" required>
+      </div>
+
+      <!-- Employees -->
+      <div class="input-group">
+        <label class="input-label">Number of Employees</label>
+        <input type="text" name="employees" class="input-field"
+          value="<%= job.employees %>" required>
+      </div>
+
+      <div class="input-row">
+
+        <!-- Salary -->
+        <div class="input-group">
+          <label class="input-label">Salary</label>
+          <input type="text" name="salary" class="input-field"
+            value="<%= job.salary %>" required>
+        </div>
+
+        <!-- Openings -->
+        <div class="input-group">
+          <label class="input-label">Total Positions</label>
+          <input type="number" name="number_of_openings"
+            value="<%= job.numberofopenings %>" class="input-field" required>
+        </div>
+
+        <!-- Experience -->
+        <div class="input-group">
+          <label class="input-label">Experience</label>
+          <input type="text" name="experience" class="input-field"
+            value="<%= job.experience %>" required>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="input-group">
+        <label class="input-label">Skills Required</label>
+
+        <select name="skills_required" multiple size="5" class="input-select multi-select">
+          <% const skills = job.skillsrequired || []; %>
+
+          <option value="React" <%= skills.includes("React") ? "selected":"" %>>React</option>
+          <option value="NodeJs" <%= skills.includes("NodeJs") ? "selected":"" %>>NodeJs</option>
+          <option value="Angular" <%= skills.includes("Angular") ? "selected":"" %>>Angular</option>
+          <option value="MongoDB" <%= skills.includes("MongoDB") ? "selected":"" %>>MongoDB</option>
+          <option value="SQL" <%= skills.includes("SQL") ? "selected":"" %>>SQL</option>
+          <option value="Express" <%= skills.includes("Express") ? "selected":"" %>>Express</option>
+          <option value="Java" <%= skills.includes("Java") ? "selected":"" %>>Java</option>
+          <option value="SpringBoot" <%= skills.includes("SpringBoot") ? "selected":"" %>>SpringBoot</option>
+          <option value="C++" <%= skills.includes("C++") ? "selected":"" %>>C++</option>
+          <option value="Data Structures & Algo" <%= skills.includes("Data Structures & Algo") ? "selected":"" %>>DSA</option>
+        </select>
+      </div>
+
+      <!-- Apply By -->
+      <div class="input-group">
+        <label class="input-label">Apply By</label>
+        <input type="date" name="apply_by" class="input-field"
+          value="<%= job.applyby %>">
+      </div>
+
+      <!-- FIXED: BUTTON FULLY CLICKABLE -->
+      <button class="submit-btn" type="submit">Update Job</button>
+
+    </form>
+
+  </div>
+</div>
+
+
+<style>
+/* SAME styling exactly as before */
+
+.modern-form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.form-glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 650px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* IMPORTANT FIX */
+  position: relative;
+  z-index: 1;
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.input-group { margin-bottom: 1.75rem; }
+.input-label { font-size: 0.9rem; font-weight: 500; }
+
+.input-field, .input-select {
+  width: 100%;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  border: 1px solid #f4f4f4;
+  font-size: 1rem;
+}
+
+.input-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.input-row .input-group { flex: 1; }
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(90deg, #6e8efb, #a777e3);
+  border: none;
+  border-radius: 0.75rem;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  /* SUPER IMPORTANT FIX */
+  position: relative;
+  z-index: 3;
+}
+
+form {
+  position: relative;
+  z-index: 2;
+}
+</style>

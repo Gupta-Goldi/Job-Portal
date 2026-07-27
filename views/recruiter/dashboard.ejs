@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h2>Recruiter Dashboard</h2>
+<% if (jobId) { %>
+  <h3>Applicants for job <%= jobId %></h3>
+<% } %>
+<% if (applicants && applicants.length) { %>
+  <ul>
+    <% applicants.forEach(function(a){ %>
+      <li>Applicant #<%= a.id %> | User: <%= a.userId %> | Applied: <%= a.appliedAt %> | Resume: <%= a.resume %></li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <p>No applicants found.</p>
+<% } %>
+<%- include('../partials/footer') %>
